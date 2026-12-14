@@ -1,4 +1,5 @@
 #include <3ds.h>
+#include <stdio.h>
 #include <citro3d.h>
 #include <string.h>
 #include <math.h>
@@ -67,19 +68,16 @@ static void buildScene(void)
 {
     vertexCount = 0;
 
-    /* Sea and island ground */
     addQuad(-30,-1.0f,-30, 30,-1.0f,-30, 30,-1.0f,30, -30,-1.0f,30,
             0.08f,0.38f,0.68f);
     addBox(0,-0.75f,0,22.0f,1.0f,22.0f,0.48f,0.31f,0.16f);
     addQuad(-10,0,-10, 10,0,-10, 10,0,10, -10,0,10,
             0.25f,0.58f,0.20f);
 
-    /* Low-poly hills */
     addPyramid(-5,0,-4,3.0f,2.0f,0.20f,0.48f,0.18f);
     addPyramid(5,0,-5,2.5f,1.6f,0.24f,0.53f,0.19f);
     addPyramid(4,0,5,3.0f,1.8f,0.18f,0.43f,0.16f);
 
-    /* Trees */
     const float trees[8][2] = {
         {-7,-6},{-6,3},{-4,7},{7,-7},
         {8,3},{-8,1},{5,7},{1,-8}
@@ -90,13 +88,11 @@ static void buildScene(void)
         addPyramid(tx,0.8f,tz,0.95f,2.2f,0.08f,0.38f,0.12f);
     }
 
-    /* Small buildings */
     addBox(-4,0,-1,2.5f,1.7f,2.5f,0.72f,0.52f,0.30f);
     addPyramid(-4,1.7f,-1,1.7f,1.2f,0.55f,0.16f,0.12f);
     addBox(5,0,-1,2.5f,1.7f,2.5f,0.68f,0.58f,0.38f);
     addPyramid(5,1.7f,-1,1.7f,1.2f,0.35f,0.12f,0.10f);
 
-    /* Simple blocky player avatar */
     addBox(playerX,0.05f,playerZ,0.72f,1.05f,0.48f,0.12f,0.25f,0.82f);
     addBox(playerX,1.10f,playerZ,0.52f,0.52f,0.52f,0.82f,0.65f,0.48f);
     addBox(playerX-0.20f,-0.45f,playerZ,0.20f,0.50f,0.24f,0.12f,0.12f,0.16f);
