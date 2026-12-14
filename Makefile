@@ -4,4 +4,4 @@ SOURCES := source
 DATA :=
 INCLUDES :=
 
-include $(DEVKITPRO)/3ds_rules
+include $(DEVKITPRO)/libctru/default_rules
