@@ -1,0 +1,29 @@
+name: Build Fortnite 3DS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Install tools
+        run: dkp-pacman -S --noconfirm 3ds-dev
+
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Build game
+        run: make
+
+      - name: Upload 3DS game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fortnite-3DS
+          path: |
+            *.3dsx
+            *.elf
